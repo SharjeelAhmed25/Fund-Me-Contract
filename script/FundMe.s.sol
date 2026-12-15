@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {Script} from "forge-std/Script.sol";
-import {FundMe} from "../src/Fundme.sol";
+import {FundMe} from "../src/FundMe.sol";
 import {MockV3Aggregator} from "../lib/chainlink-brownie-contracts/contracts/src/v0.8/tests/MockV3Aggregator.sol";
 
 contract DeployFundMe is Script {
