@@ -1,66 +1,149 @@
-## Foundry
+# 💰 FundMe — Decentralized Crowdfunding Smart Contract
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+<div align="center">
 
-Foundry consists of:
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=25&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Decentralized+FundMe+Smart+Contract;Built+with+Solidity+%26+Foundry;Powered+by+Chainlink+Price+Feeds" alt="Animated typing banner" />
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+<br/>
 
-## Documentation
+![Solidity](https://img.shields.io/badge/Solidity-0.8.24-blue)
+![Foundry](https://img.shields.io/badge/Framework-Foundry-orange)
+![Chainlink](https://img.shields.io/badge/Oracle-Chainlink-375BD2)
+![Network](https://img.shields.io/badge/Network-Anvil%20Local-purple)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-https://book.getfoundry.sh/
+</div>
 
-## Usage
+## 📌 About The Project
 
-### Build
+FundMe is a decentralized crowdfunding smart contract built using **Solidity and Foundry**.
 
-```shell
-$ forge build
+It allows users to send ETH to a smart contract while enforcing a minimum funding requirement of **$5 USD**. The contract uses **Chainlink Price Feeds** to convert ETH values into USD and verify whether a contribution meets the minimum requirement.
+
+The contract also provides secure, owner-restricted withdrawals and supports multiple funding rounds.
+
+## ⚙️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Solidity | Smart contract programming language |
+| Foundry | Development, compilation and testing framework |
+| Forge | Build and test smart contracts |
+| Anvil | Local Ethereum blockchain |
+| Chainlink Price Feeds | ETH/USD price conversion |
+| Chainlink AggregatorV3Interface | Reading oracle price data |
+| forge-std | Foundry testing utilities |
+| Git & GitHub | Version control and project hosting |
+
+## ✨ Features
+
+- **ETH Funding:** Users can send ETH to the contract.
+- **Minimum USD Requirement:** Every contribution must meet the $5 USD minimum.
+- **Chainlink Price Feeds:** Fetches the ETH/USD price to calculate contribution value.
+- **Multiple Funders:** Supports contributions from multiple addresses.
+- **Funding Records:** Tracks individual contributions by funding round.
+- **Owner-Only Withdrawals:** Only the contract owner can withdraw collected ETH.
+- **Funding Round Management:** Starts a new round after a successful withdrawal.
+- **Stale Price Protection:** Rejects outdated oracle price data.
+- **Input Validation:** Rejects zero-value and below-minimum contributions.
+
+## 🔄 How The Smart Contract Works
+
+1. The user calls `fund()` and sends ETH.
+2. The contract retrieves the current ETH/USD price from Chainlink.
+3. It calculates the USD value of the submitted ETH.
+4. If the value is at least $5, the contribution is accepted.
+5. The contract records the user's contribution in the current funding round.
+6. The owner can call `withdraw()` to withdraw the collected ETH.
+7. The contract advances to the next funding round and resets current-round funding records.
+
+## 🧪 Testing
+
+The project includes automated Foundry tests covering:
+
+- Minimum funding requirement.
+- Multiple funders.
+- Rejection of below-minimum contributions.
+- Chainlink price feed integration.
+- Stale price rejection.
+- Owner-only withdrawal.
+- Successful owner withdrawal.
+- New funding round after withdrawal.
+
+**Test Results:** 8 tests passed, 0 failed.
+
+## 📁 Project Structure
+
+```text
+Fund-Me/
+├── .github/
+│   └── workflows/
+│       └── test.yml
+├── lib/
+│   ├── chainlink-brownie-contracts/
+│   └── forge-std/
+├── script/
+│   └── FundMe.s.sol
+├── src/
+│   └── FundMe.sol
+├── test/
+│   └── FundMeTest.t.sol
+├── .gitignore
+├── foundry.toml
+└── README.md
 ```
 
-### Test
+## 🚀 Getting Started
 
-```shell
-$ forge test
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/SharjeelAhmed25/Fund-Me-Contract.git
+cd Fund-Me-Contract
 ```
 
-### Format
+### 2. Build the Project
 
-```shell
-$ forge fmt
+```bash
+forge build
 ```
 
-### Gas Snapshots
+### 3. Run Tests
 
-```shell
-$ forge snapshot
+```bash
+forge test -vv
 ```
 
-### Anvil
+### 4. Format Solidity Code
 
-```shell
-$ anvil
+```bash
+forge fmt
 ```
 
-### Deploy
+## 🔐 Security Considerations
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+- Funding is validated against the Chainlink ETH/USD price.
+- Outdated oracle data is rejected.
+- Withdrawal access is restricted to the owner.
+- Failed ETH transfers are handled with a revert.
+- This project is intended for learning and testing. It has not undergone an independent professional security audit.
 
-### Cast
+## 🎯 Project Goal
 
-```shell
-$ cast <subcommand>
-```
+The goal of this project is to understand practical smart contract development, decentralized funding, Chainlink oracle integration, Foundry testing, and secure ETH transaction handling.
 
-### Help
+## 👨‍💻 Author
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+**Sharjeel Ahmed**
+
+- GitHub: [@SharjeelAhmed25](https://github.com/SharjeelAhmed25)
+
+---
+
+<div align="center">
+
+**⭐ If you find this project useful, consider giving it a star!**
+
+Made with ❤️ using Solidity and Foundry.
+
+</div>
