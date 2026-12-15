@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -10,10 +9,7 @@ contract DeployFundMe is Script {
     function run() external returns (FundMe) {
         vm.startBroadcast();
 
-        MockV3Aggregator priceFeed = new MockV3Aggregator(
-            8,
-            2000e8
-        );
+        MockV3Aggregator priceFeed = new MockV3Aggregator(8, 2000e8);
 
         FundMe fundMe = new FundMe(address(priceFeed));
 
