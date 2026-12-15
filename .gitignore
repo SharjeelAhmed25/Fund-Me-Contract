@@ -1,0 +1,20 @@
+
+# Compiler files
+cache/
+out/
+
+# Broadcast and deployment data
+broadcast/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+.logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
